@@ -1,0 +1,270 @@
+═══════════════════════════════════════════════════════════════════════════════
+CANCEL BOOKING FEATURE - IMPLEMENTATION GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+WHAT WAS ADDED:
+───────────────
+✓ Cancel button for pending bookings in dashboard
+✓ Backend API support for cancelling bookings (status: 'Cancelled')
+✓ Updated booking statistics (cancelled bookings excluded from active count)
+✓ Visual indicators for cancelled bookings
+✓ Confirmation dialog before cancellation
+
+═══════════════════════════════════════════════════════════════════════════════
+HOW IT WORKS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. USER SEES CANCEL BUTTON:
+   - Only appears for bookings with status "Pending"
+   - Red "Cancel Booking" button next to payment button
+   - Located in dashboard under "My Bookings" section
+
+2. USER CLICKS CANCEL:
+   - Confirmation dialog: "Are you sure you want to cancel this booking?"
+   - If "No": Nothing happens
+   - If "Yes": Booking status changes to "Cancelled"
+
+3. BOOKING IS UPDATED:
+   - Status changes from "Pending" to "Cancelled"
+   - Booking remains in database (not deleted)
+   - Payment button disappears
+   - Cancel button disappears
+   - Shows red "Cancelled" badge
+
+4. STATISTICS UPDATED:
+   - Cancelled bookings excluded from "Total Bookings" count
+   - Only active bookings (Pending, Confirmed, In Progress, Completed) count
+
+═══════════════════════════════════════════════════════════════════════════════
+TECHNICAL IMPLEMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+FRONTEND CHANGES (dashboard.js):
+─────────────────────────────────
+
+1. Added cancelBooking() function:
+   async function cancelBooking(bookingId) {
+       if (!confirm('Are you sure you want to cancel this booking?')) return;
+       const result = await apiRequest(`/bookings/${bookingId}`, 'PUT', { status: 'Cancelled' });
+       if (result.error) {
+           alert('Error: ' + result.error);
+       } else {
+           alert('Booking cancelled successfully!');
+           await loadBookings(); // Refresh display
+       }
+   }
+
+2. Updated booking display logic:
+   - Added cancel button for pending bookings
+   - Added "Cancelled" badge styling
+   - Hide payment/cancel buttons for cancelled bookings
+
+3. Updated booking statistics:
+   - Active bookings = total bookings - cancelled bookings
+   - const activeBookings = bookings.filter(b => b.status !== 'Cancelled');
+
+BACKEND SUPPORT (server.js):
+────────────────────────────
+- Uses existing PUT /api/bookings/:id endpoint
+- Updates booking status to 'Cancelled'
+- Validates user owns the booking
+- Returns success/error response
+
+═══════════════════════════════════════════════════════════════════════════════
+VISUAL CHANGES
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE CANCELLATION:
+┌─────────────────────────────────────────────────────────┐
+│ Toyota KA01AB1234 - Oil Change                         │
+│ Location: Service Center                               │
+│ Date: 2026-04-25                                       │
+│ Time: 10:00                                            │
+│ Notes: Regular service                                 │
+│ Estimated Cost: ₹500                                   │
+│ ┌─────────────┐ ┌────────────────┐                     │
+│ │ Make Payment│ │ Cancel Booking │                     │
+│ └─────────────┘ └────────────────┘                     │
+│ [Pending]                                              │
+└─────────────────────────────────────────────────────────┘
+
+AFTER CANCELLATION:
+┌─────────────────────────────────────────────────────────┐
+│ Toyota KA01AB1234 - Oil Change                         │
+│ Location: Service Center                               │
+│ Date: 2026-04-25                                       │
+│ Time: 10:00                                            │
+│ Notes: Regular service                                 │
+│ Estimated Cost: ₹500                                   │
+│ [Cancelled]                                            │
+│                                                        │
+│ No payment or cancel buttons shown                     │
+└─────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+TESTING THE FEATURE
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE A BOOKING
+─────────────────────────
+1. Log in to dashboard
+2. Go to "New Booking" tab
+3. Fill out booking form
+4. Submit booking
+5. Should see new booking with "Pending" status
+
+STEP 2: TEST CANCEL BUTTON
+───────────────────────────
+1. Go to "Dashboard" tab
+2. Find your new booking
+3. Should see red "Cancel Booking" button
+4. Click it
+5. Should see confirmation dialog
+6. Click "OK" to confirm
+
+STEP 3: VERIFY CANCELLATION
+────────────────────────────
+1. Booking should show "Cancelled" badge (red)
+2. Cancel button should disappear
+3. Payment button should disappear
+4. Total bookings count should decrease by 1
+
+STEP 4: TEST STATISTICS
+────────────────────────
+1. Create multiple bookings
+2. Cancel some of them
+3. Check that "Total Bookings" only counts active ones
+4. "Completed" count should remain unchanged
+
+═══════════════════════════════════════════════════════════════════════════════
+API ENDPOINT DETAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+ENDPOINT: PUT /api/bookings/:id
+METHOD: PUT
+AUTH: Required (Bearer token)
+BODY: { "status": "Cancelled" }
+
+RESPONSE (Success):
+{
+    "message": "Booking updated",
+    "booking": {
+        "_id": "...",
+        "status": "Cancelled",
+        ...
+    }
+}
+
+RESPONSE (Error):
+{
+    "error": "Cannot cancel confirmed or completed bookings"
+}
+
+VALIDATIONS:
+✓ User must own the booking
+✓ Booking must exist
+✓ Booking status must be "Pending" (not Confirmed/Completed)
+✓ Status value must be valid enum
+
+═══════════════════════════════════════════════════════════════════════════════
+BUSINESS RULES
+═══════════════════════════════════════════════════════════════════════════════
+
+CAN CANCEL:
+✓ Pending bookings only
+✓ User's own bookings only
+✓ Before booking is confirmed by staff
+
+CANNOT CANCEL:
+✗ Confirmed bookings
+✗ In Progress bookings
+✗ Completed bookings
+✗ Other users' bookings
+
+AFTER CANCELLATION:
+✓ Booking status = "Cancelled"
+✓ Booking remains in database
+✓ No payment required
+✓ No service performed
+✓ Statistics updated
+
+═══════════════════════════════════════════════════════════════════════════════
+FILES MODIFIED
+═══════════════════════════════════════════════════════════════════════════════
+
+1. dashboard.js:
+   ✓ Added cancelBooking() function with confirmation
+   ✓ Updated booking display to show cancel button for pending bookings
+   ✓ Added "Cancelled" badge styling
+   ✓ Updated booking statistics to exclude cancelled bookings
+
+2. test-cancel-booking.js (NEW):
+   ✓ Test script to verify cancel functionality
+   ✓ Instructions for getting auth token
+   ✓ Automated testing of the cancel flow
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEM: Cancel button not showing
+SOLUTION:
+1. Check booking status is "Pending"
+2. Check user is logged in
+3. Check browser console for JavaScript errors
+4. Verify dashboard.js loaded correctly
+
+PROBLEM: Cancel button click does nothing
+SOLUTION:
+1. Check browser console for errors
+2. Verify API endpoint is accessible
+3. Check auth token is valid
+4. Try refreshing the page
+
+PROBLEM: "Cannot cancel confirmed bookings" error
+SOLUTION:
+1. This is expected behavior
+2. Only pending bookings can be cancelled
+3. Wait for staff to confirm, or contact admin
+
+PROBLEM: Statistics not updating
+SOLUTION:
+1. Refresh the dashboard page
+2. Check that cancelled bookings are filtered out
+3. Verify booking status changed to "Cancelled"
+
+═══════════════════════════════════════════════════════════════════════════════
+SECURITY CONSIDERATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ User can only cancel their own bookings
+✓ Server validates booking ownership
+✓ Confirmation dialog prevents accidental cancellation
+✓ Status validation prevents invalid state changes
+✓ Auth token required for all API calls
+
+═══════════════════════════════════════════════════════════════════════════════
+FUTURE ENHANCEMENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+POSSIBLE ADDITIONS:
+• Cancellation reason field
+• Refund processing for paid bookings
+• Cancellation deadline (e.g., 24 hours before)
+• Email notification on cancellation
+• Admin override for special cases
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK TEST
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Start server: node server.js
+2. Log in to dashboard
+3. Create a booking
+4. Click "Cancel Booking" button
+5. Confirm cancellation
+6. Verify booking shows "Cancelled"
+
+SUCCESS: Feature working correctly! ✅
+
+═══════════════════════════════════════════════════════════════════════════════

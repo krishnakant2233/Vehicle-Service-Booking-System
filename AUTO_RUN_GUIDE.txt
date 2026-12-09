@@ -1,0 +1,237 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║         🏍️ VEHICLE SERVICE BOOKING SYSTEM - AUTO RUN GUIDE 🏍️           ║
+║                                                                           ║
+║              Quick Setup & Automatic Installation                        ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+🎯 AUTOMATIC RUN OPTIONS
+═══════════════════════════════════════════════════════════════════════════
+
+Choose ONE option below to automatically install & run:
+
+
+OPTION 1: Click & Run (Easiest) - Windows Batch
+═══════════════════════════════════════════════════════════════════════════
+
+1. Open File Explorer
+2. Navigate to: C:\Users\intel\Desktop
+3. Double-click: RUN.bat
+4. Wait for installation (2-3 minutes)
+5. Browser opens at: http://localhost:3000
+
+✓ Simple
+✓ No typing required
+✓ Works on all Windows versions
+
+
+OPTION 2: PowerShell Script
+═══════════════════════════════════════════════════════════════════════════
+
+1. Open PowerShell as Administrator
+2. Run:
+   Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+   C:\Users\intel\Desktop\RUN.ps1
+
+3. Wait for installation
+4. Browser opens at: http://localhost:3000
+
+✓ More detailed output
+✓ Better error messages
+✓ Professional setup
+
+
+OPTION 3: Manual Commands
+═══════════════════════════════════════════════════════════════════════════
+
+1. Open Command Prompt or PowerShell
+2. Run these commands:
+
+   cd C:\Users\intel\Desktop
+   npm run setup
+   npm run seed
+   npm run dev
+
+3. Open browser: http://localhost:5000
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+⚠️ PREREQUISITES
+═══════════════════════════════════════════════════════════════════════════
+
+✓ Node.js must be installed
+  Download: https://nodejs.org/
+
+✓ MongoDB must be running
+  - Local: mongod command
+  - Or Cloud: MongoDB Atlas (free)
+
+If MongoDB is NOT installed/running:
+  Setup uses default: mongodb://localhost:27017/vsbs
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+📋 WHAT THE SCRIPT DOES
+═══════════════════════════════════════════════════════════════════════════
+
+Step 1: Checks Node.js installation
+Step 2: Installs all dependencies (npm install)
+Step 3: Creates test database accounts (npm run seed)
+Step 4: Starts development server (npm run dev)
+Step 5: Opens browser at http://localhost:5000
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔑 TEST ACCOUNTS (Auto-Created)
+═══════════════════════════════════════════════════════════════════════════
+
+Admin Dashboard:
+  Email: admin@fixmyride.com
+  Password: admin123
+
+Staff Dashboard:
+  Email: staff1@fixmyride.com
+  Password: staff123
+
+User Dashboard:
+  Email: user1@fixmyride.com
+  Password: user123
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+⏱️ INSTALLATION TIME
+═══════════════════════════════════════════════════════════════════════════
+
+npm install:  2-3 minutes (first time)
+Database:     30 seconds
+Start server: Immediate
+
+Total:        3-4 minutes
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🌐 WHAT YOU'LL SEE
+═══════════════════════════════════════════════════════════════════════════
+
+After starting:
+  ✓ Console output showing installation progress
+  ✓ "Server running on http://localhost:5000"
+  ✓ Browser automatically opens (or open manually)
+  ✓ Homepage with "Get Started" button
+
+To stop: Press Ctrl+C in terminal
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════
+
+ERROR: "Node.js not found"
+→ Install from https://nodejs.org/
+
+ERROR: "Port 5000 already in use"
+→ Edit .env, change PORT=3000
+→ Or close other app using port 5000
+
+ERROR: "MongoDB connection error"
+→ Start MongoDB: mongod (on Windows)
+→ Or use MongoDB Atlas (cloud)
+
+ERROR: "Cannot find module"
+→ Run: npm run setup again
+→ Delete node_modules folder
+→ Reinstall: npm install
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+✨ AFTER INSTALLATION
+═══════════════════════════════════════════════════════════════════════════
+
+Server will be running at: http://localhost:3000
+
+You can:
+  ✓ Register new accounts
+  ✓ Login with test accounts
+  ✓ Add vehicles
+  ✓ Book services
+  ✓ Make payments
+  ✓ Access admin panel
+  ✓ Assign staff
+  ✓ Track revenue
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 QUICK FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+1. Run RUN.bat (or RUN.ps1 or manual commands)
+2. Wait for installation
+3. Browser opens automatically
+4. Click "Get Started"
+5. Register or Login
+6. Start using the system!
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+✅ RECOMMENDED SETUP
+═══════════════════════════════════════════════════════════════════════════
+
+EASIEST (Recommended):
+  1. Double-click RUN.bat
+  2. Wait
+  3. Done!
+
+ADVANCED:
+  Use Option 2 (PowerShell) for more control
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════
+
+Read these files for more info:
+  • README.md - Full documentation
+  • MASTER_README.md - Complete guide
+  • START_HERE.txt - Quick reference
+  • FINAL_SUMMARY.txt - Full summary
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 READY TO START?
+═══════════════════════════════════════════════════════════════════════════
+
+Option 1 (EASIEST):
+  ✓ Go to: C:\Users\intel\Desktop
+  ✓ Double-click: RUN.bat
+  ✓ Done!
+
+Option 2:
+  ✓ Open PowerShell as Admin
+  ✓ Run: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+  ✓ Run: C:\Users\intel\Desktop\RUN.ps1
+
+Option 3:
+  ✓ Open Command Prompt
+  ✓ Run: cd C:\Users\intel\Desktop
+  ✓ Run: npm run setup && npm run seed && npm run dev
+
+═══════════════════════════════════════════════════════════════════════════
+
+Need help? Check FINAL_SUMMARY.txt or README.md
+
+Good luck! 🎉
+
+═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixMyRide - Vehicle Service Booking System</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='30' cy='70' r='18' fill='none' stroke='%23ffffff' stroke-width='8'/%3E%3Ccircle cx='70' cy='70' r='18' fill='none' stroke='%23ffffff' stroke-width='8'/%3E%3Cpath d='M30 70 L45 45 L55 45 L70 70' fill='none' stroke='%23ffffff' stroke-width='8'/%3E%3Cpath d='M45 45 L45 30 L55 30' fill='none' stroke='%23ffffff' stroke-width='8'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onerror="this.onerror=null; this.href='css/font-awesome.min.css'">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-motorcycle"></i> FixMyRide
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>FixMyRide - Your Vehicle, Our Care</h1>
+            <p>Book professional service appointments for your Scooty or Bike with doorstep service or at our service center</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+                <a href="#services" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-oil-can"></i>
+                    <h3>Oil Change</h3>
+                    <p>Professional oil and filter change</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Tire Replacement</h3>
+                    <p>Quality tire replacement services</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-battery-half"></i>
+                    <h3>Battery Service</h3>
+                    <p>Battery replacement and maintenance</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>General Checkup</h3>
+                    <p>Complete vehicle health checkup</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hand-paper"></i>
+                    <h3>Brake Service</h3>
+                    <p>Brake repair and maintenance</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Engine Repair</h3>
+                    <p>Professional engine repair services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Professional Staff</h3>
+                    <p>Certified and experienced technicians</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Simple and quick appointment booking</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden charges, fair pricing</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round the clock customer support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Centers Section -->
+    <section class="service-centers-section" id="centers">
+        <div class="container">
+            <h2>Our Service Centers</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Visit our network of professional service centers across the city</p>
+            <div id="serviceCentersGrid" class="services-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 FixMyRide. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Load service centers on home page
+        async function loadServiceCentersHome() {
+            const grid = document.getElementById('serviceCentersGrid');
+            
+            try {
+                const response = await fetch('http://localhost:4000/api/service-centers');
+                const centers = await response.json();
+                
+                if (!Array.isArray(centers) || centers.length === 0) {
+                    grid.innerHTML = '<p style="text-align: center; padding: 40px; grid-column: 1/-1;">No service centers available</p>';
+                    return;
+                }
+                
+                grid.innerHTML = centers.map(center => `
+                    <div class="service-center-card">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <h3 style="margin: 0; color: #007bff; flex: 1;">${center.name}</h3>
+                            <span style="background-color: #ffc107; color: white; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; white-space: nowrap; margin-left: 10px;">⭐ ${center.rating}/5</span>
+                        </div>
+                        <p style="margin: 8px 0; color: #555;"><i class="fas fa-map-pin" style="color: #007bff; margin-right: 8px;"></i> <strong>${center.address}</strong></p>
+                        <p style="margin: 8px 0; color: #666;">${center.city}</p>
+                        <p style="margin: 8px 0; color: #555;"><i class="fas fa-phone" style="color: #007bff; margin-right: 8px;"></i> ${center.phone}</p>
+                        <p style="margin: 8px 0; color: #555;"><i class="fas fa-envelope" style="color: #007bff; margin-right: 8px;"></i> ${center.email}</p>
+                        <p style="margin: 8px 0; color: #555;"><i class="fas fa-clock" style="color: #007bff; margin-right: 8px;"></i> ${center.workingHours}</p>
+                        ${center.services && center.services.length > 0 ? `
+                            <p style="margin: 12px 0; padding-top: 12px; border-top: 1px solid #eee;"><strong style="color: #333;">Services:</strong></p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                                ${center.services.map(service => `<span style="background-color: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 12px;">${service}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading service centers:', error);
+                grid.innerHTML = '<p style="text-align: center; padding: 40px; color: #dc3545; grid-column: 1/-1;">Error loading service centers</p>';
+            }
+        }
+        
+        // Load on page load
+        window.addEventListener('load', loadServiceCentersHome);
+    </script>
+

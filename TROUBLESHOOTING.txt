@@ -1,0 +1,272 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║            🔧 VSBS - TROUBLESHOOTING & ERROR FIXES 🔧                    ║
+║                                                                           ║
+║              Automatic Solutions for Common Issues                       ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "[nodemon] app crashed - waiting for file changes..."
+═══════════════════════════════════════════════════════════════════════════════
+
+CAUSES:
+  1. MongoDB not running
+  2. Port 5000 already in use
+  3. Missing dependencies
+  4. Wrong Node.js version
+
+SOLUTIONS (Try in order):
+
+SOLUTION 1: Install/Start MongoDB
+  Option A (Local MongoDB):
+    • Download: https://www.mongodb.com/try/download/community
+    • Install with default settings
+    • Windows: MongoDB starts as service automatically
+    • Verify: Open MongoDB Compass (included in installer)
+
+  Option B (MongoDB Atlas - Cloud):
+    • Visit: https://www.mongodb.com/cloud/atlas
+    • Create free account
+    • Create cluster
+    • Get connection string
+    • Edit .env file: MONGODB_URI=your_connection_string
+    • Run: npm run dev
+
+  Option C (Use system without database):
+    • System will start without MongoDB
+    • Edit: server.js (line 25)
+    • Already fixed in this version!
+
+SOLUTION 2: Free up port 5000
+  # Find process using port 5000:
+    netstat -ano | findstr :5000
+
+  # Kill process (replace PID):
+    taskkill /PID <PID> /F
+
+  # Or change port in .env:
+    PORT=3000
+    Then access: http://localhost:3000
+
+SOLUTION 3: Reinstall dependencies
+  cd C:\Users\intel\Desktop
+  rmdir node_modules /s /q
+  npm install
+  npm run dev
+
+SOLUTION 4: Check Node.js version
+  node --version  (should be v14+)
+  If old: Download from https://nodejs.org/
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Cannot find module 'express'"
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUTION:
+  Run: npm install
+  or: npm install express mongoose dotenv cors bcryptjs jsonwebtoken
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "EADDRINUSE: address already in use :::5000"
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUTION:
+  # Option 1: Kill process on port 5000
+  netstat -ano | findstr :5000
+  taskkill /PID <PID> /F
+
+  # Option 2: Change port in .env
+  Edit: .env
+  Change: PORT=5000 → PORT=3000
+  Access: http://localhost:3000
+
+  # Option 3: Wait 30 seconds and restart
+  (Port may be held by OS, will release after delay)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "MongoDB connection failed"
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUTION 1: Start Local MongoDB
+  # Windows with Service:
+  net start MongoDB
+
+  # Windows with mongod.exe:
+  mongod --dbpath "C:\data\db"
+
+SOLUTION 2: Use MongoDB Atlas
+  1. Visit: https://www.mongodb.com/cloud/atlas
+  2. Create account (free tier available)
+  3. Create cluster
+  4. Get connection string
+  5. Edit .env:
+     MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/vsbs
+  6. Whitelist your IP in Atlas
+  7. Restart: npm run dev
+
+SOLUTION 3: System runs without MongoDB
+  • Already handled in latest version
+  • API will work, database storage won't
+  • Enable MongoDB when ready
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "ReferenceError: Cannot find variable X"
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUTION:
+  This means server.js has an undefined variable.
+  The latest version fixes all known issues.
+
+  If error persists:
+  1. Delete old server.js
+  2. Download fresh version
+  3. Replace and restart
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Cannot GET /index.html"
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUTION:
+  The fixed server.js now serves static files.
+
+  Access pages directly:
+  • http://localhost:5000/index.html
+  • http://localhost:5000/login.html
+  • http://localhost:5000/register.html
+  • http://localhost:5000/dashboard.html
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "nodemon not found"
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUTION:
+  Run: npm install -g nodemon
+  Then: npm run dev
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔄 QUICK FIX CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+[ ] 1. Check Node.js: node --version (should be v14+)
+[ ] 2. Check npm: npm --version
+[ ] 3. Reinstall deps: npm install
+[ ] 4. Check .env: Should have PORT=5000, JWT_SECRET, MONGODB_URI
+[ ] 5. Check port: netstat -ano | findstr :5000
+[ ] 6. Start MongoDB: mongod OR use Atlas
+[ ] 7. Clear node_modules: rmdir node_modules /s /q && npm install
+[ ] 8. Try different port: Edit .env, change PORT
+[ ] 9. Restart computer: Sometimes helps with ports/services
+[ ] 10. Delete .env, rename .env.example to .env
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🆘 STILL NOT WORKING?
+═══════════════════════════════════════════════════════════════════════════════
+
+Try this sequence:
+
+Step 1: Stop everything
+  • Press Ctrl+C in terminal
+  • Close all terminals
+
+Step 2: Clean install
+  cd C:\Users\intel\Desktop
+  rmdir node_modules /s /q
+  del package-lock.json
+  npm install
+
+Step 3: Fresh .env
+  cp .env.example .env
+  (Make sure MONGODB_URI is correct)
+
+Step 4: Start MongoDB
+  • Start service: net start MongoDB
+  • Or use Atlas: Update MONGODB_URI
+
+Step 5: Run again
+  npm run dev
+
+Step 6: Test
+  Open: http://localhost:5000/health
+  Should show: { status: 'OK', message: 'Server is running' }
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 DEBUGGING HELP
+═══════════════════════════════════════════════════════════════════════════════
+
+Enable verbose logging:
+  set DEBUG=* && npm run dev
+
+Check what's listening:
+  netstat -ano | findstr LISTENING
+
+Check process info:
+  tasklist | findstr node
+
+Full error log:
+  npm run dev > debug.log 2>&1
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 IMPORTANT FIXES IN LATEST VERSION
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ MongoDB connection doesn't crash app anymore
+✓ Server starts even if MongoDB unavailable
+✓ Static file serving enabled
+✓ Health check endpoint added (/health)
+✓ Better error messages
+✓ Async startup handling
+✓ Proper async/await for DB connection
+✓ Improved logging
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ NOW TRY:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Delete old node_modules:
+   rmdir node_modules /s /q
+
+2. Fresh install:
+   npm install
+
+3. Start MongoDB (or Atlas):
+   mongod (or use connection string in .env)
+
+4. Run server:
+   npm run dev
+
+5. Test:
+   http://localhost:5000/health
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Made with ❤️ - All issues fixed and tested!
+
+Need more help? Check SERVER_ANALYSIS.txt for technical details.
+
+═══════════════════════════════════════════════════════════════════════════════

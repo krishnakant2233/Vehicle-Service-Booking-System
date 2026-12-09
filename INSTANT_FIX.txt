@@ -1,0 +1,236 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                                                                             ║
+║              🔧 PORT ERROR - INSTANT FIX GUIDE 🔧                          ║
+║                                                                             ║
+║         EADDRINUSE: address already in use :::5000                         ║
+║                                                                             ║
+║                     Choose 1 Solution & Go! 👇                             ║
+║                                                                             ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+⚡ FASTEST FIX (30 SECONDS)
+═════════════════════════════════════════════════════════════════════════════════
+
+Option A: Auto Script (Recommended)
+──────────────────────────────────
+1. Open Command Prompt
+2. Run: C:\Users\intel\Desktop\FIX_PORT_5000.bat
+3. Wait for completion
+4. Run: npm run dev
+5. Done!
+
+Option B: Manual Kill
+────────────────────
+1. Open Command Prompt
+2. Run: for /f "tokens=5" %%a in ('netstat -ano ^| findstr :5000') do taskkill /PID %%a /F
+3. Run: npm run dev
+4. Done!
+
+Option C: Change Port
+─────────────────────
+1. Edit: C:\Users\intel\Desktop\.env
+2. Change: PORT=5000 → PORT=3000
+3. Save file
+4. Run: npm run dev
+5. Access: http://localhost:3000
+6. Done!
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+📋 STEP-BY-STEP INSTRUCTIONS
+═════════════════════════════════════════════════════════════════════════════════
+
+METHOD 1: Using Auto-Fix Script
+────────────────────────────────
+
+STEP 1: Go to Desktop
+  C:\Users\intel\Desktop\FIX_PORT_5000.bat
+
+STEP 2: Double-click the file
+  File will run automatically
+
+STEP 3: Wait for completion
+  Script will:
+  • Find process using port 5000
+  • Kill it automatically
+  • Verify port is free
+
+STEP 4: Close the window
+  (You can press any key)
+
+STEP 5: Start server
+  npm run dev
+
+STEP 6: Verify
+  Open: http://localhost:5000/health
+
+
+METHOD 2: Manual Command Line
+──────────────────────────────
+
+STEP 1: Open Command Prompt
+  Win+R → type: cmd → Press Enter
+
+STEP 2: Navigate to project
+  cd C:\Users\intel\Desktop
+
+STEP 3: Find the process
+  netstat -ano | findstr :5000
+  
+  Look at output - last number is PID (e.g., 12345)
+
+STEP 4: Kill the process
+  taskkill /PID 12345 /F
+  
+  Replace 12345 with your PID number
+
+STEP 5: Start server
+  npm run dev
+
+STEP 6: Verify
+  Open: http://localhost:5000/health
+
+
+METHOD 3: Use Different Port
+────────────────────────────
+
+STEP 1: Edit .env file
+  Open: C:\Users\intel\Desktop\.env
+  With: Notepad, VS Code, or any editor
+
+STEP 2: Find the line
+  Look for: PORT=5000
+
+STEP 3: Change it
+  Change to: PORT=3000
+  (or any other number like 8000, 8080, 3001, etc)
+
+STEP 4: Save file
+  Ctrl+S
+
+STEP 5: Start server
+  npm run dev
+
+STEP 6: Access on new port
+  http://localhost:3000
+  http://localhost:3000/health
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🎯 WHICH METHOD?
+═════════════════════════════════════════════════════════════════════════════════
+
+Use METHOD 1 (Auto-Fix) if:
+  ✓ You want it done in 30 seconds
+  ✓ You prefer clicking vs typing
+  ✓ You're not comfortable with command line
+
+Use METHOD 2 (Manual) if:
+  ✓ You want to see what's happening
+  ✓ You're comfortable with command line
+  ✓ You want full control
+
+Use METHOD 3 (Change Port) if:
+  ✓ You want to keep the other process running
+  ✓ You're running multiple servers
+  ✓ You prefer avoiding system commands
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+⏱ TIME COMPARISON
+═════════════════════════════════════════════════════════════════════════════════
+
+Method 1 (Auto):   30 seconds    ⚡⚡⚡ FASTEST
+Method 2 (Manual): 1 minute      ⚡⚡
+Method 3 (Port):   1 minute      ⚡⚡
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+✅ VERIFICATION
+═════════════════════════════════════════════════════════════════════════════════
+
+After applying any method, you should see:
+
+Terminal:
+  ╔════════════════════════════════════════════╗
+  ║  ✓ VSBS Server Started Successfully       ║
+  ╚════════════════════════════════════════════╝
+  
+  🌐 Server URL: http://localhost:5000
+
+Browser:
+  http://localhost:5000/health
+  Returns: { "status": "OK", "message": "Server is running" }
+
+If you see this → SUCCESS! ✓
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🆘 IF NONE OF THESE WORK
+═════════════════════════════════════════════════════════════════════════════════
+
+Last Resort Options:
+
+Option 1: Restart Computer
+  • Press: Win+I → Power → Restart
+  • This will 100% free the port
+  • After restart: npm run dev
+
+Option 2: Task Manager Approach
+  • Ctrl+Alt+Delete
+  • Click: Task Manager
+  • Find: node.exe processes
+  • Right-click → End Task
+
+Option 3: Check if Firewall Blocking
+  • Windows Defender Firewall
+  • Allow Node.js through firewall
+
+Option 4: Use Port 80 or 8080
+  • Edit .env: PORT=8080
+  • npm run dev
+  • Access: http://localhost:8080
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+📝 HELPFUL REFERENCES
+═════════════════════════════════════════════════════════════════════════════════
+
+For more help, read:
+  • PORT_5000_ERROR_FIX.txt - Detailed explanation
+  • TROUBLESHOOTING.txt - Common errors
+  • QUICK_START.txt - Getting started
+
+File Location:
+  C:\Users\intel\Desktop\
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🎊 YOU'VE GOT THIS!
+═════════════════════════════════════════════════════════════════════════════════
+
+Pick one method above and get your system running in 1 minute!
+
+Most Common Fix:
+  1. Double-click FIX_PORT_5000.bat (30 sec)
+  2. Run npm run dev (10 sec)
+  3. Open http://localhost:5000 (done!)
+
+That's it! 🚀
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+Made with ❤️ - Port Error Fixed!
+
+═════════════════════════════════════════════════════════════════════════════════

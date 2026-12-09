@@ -1,0 +1,256 @@
+═══════════════════════════════════════════════════════════════════════════════
+HOW TO ADD SERVICE CENTERS TO FIXMYRIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+There are 3 ways to add a service center:
+
+═══════════════════════════════════════════════════════════════════════════════
+METHOD 1: USING JAVASCRIPT SCRIPT (EASIEST)
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Make sure server is running
+    node server.js
+
+STEP 2: In another terminal, run:
+    node add-service-center.js
+
+STEP 3: Edit add-service-center.js to customize centers:
+    
+    const newCenters = [
+        {
+            name: 'FixMyRide North',              // Center name
+            address: '999 North Street',           // Street address
+            city: 'Mumbai',                        // City
+            phone: '9876543224',                   // Phone number
+            email: 'north@fixmyride.com',         // Email
+            workingHours: '9:00 AM - 6:00 PM',    // Operating hours
+            services: [                            // Services offered
+                'Oil Change',
+                'Tire Replacement', 
+                'General Checkup'
+            ]
+        }
+    ];
+
+STEP 4: Uncomment the function to run:
+    
+    addAllCenters();        // To add multiple centers
+    addSingleCenter();      // To add one custom center
+
+RESULT: New service centers saved to MongoDB
+        All users will see these centers in the booking form!
+
+═══════════════════════════════════════════════════════════════════════════════
+METHOD 2: USING CURL (FOR TESTING)
+═══════════════════════════════════════════════════════════════════════════════
+
+In PowerShell or terminal:
+
+curl -X POST http://localhost:4000/api/service-centers `
+  -ContentType "application/json" `
+  -Body '{
+    "name": "FixMyRide East",
+    "address": "777 East Boulevard",
+    "city": "Mumbai",
+    "phone": "9876543226",
+    "email": "east@fixmyride.com",
+    "workingHours": "8:00 AM - 8:00 PM",
+    "services": ["Oil Change", "Tire Replacement"]
+  }'
+
+RESULT: New service center created and returned as JSON
+
+═══════════════════════════════════════════════════════════════════════════════
+METHOD 3: USING API REQUEST IN BROWSER/POSTMAN
+═══════════════════════════════════════════════════════════════════════════════
+
+URL:
+    POST http://localhost:4000/api/service-centers
+
+Headers:
+    Content-Type: application/json
+
+Body (JSON):
+    {
+        "name": "FixMyRide South",
+        "address": "888 South Avenue",
+        "city": "Mumbai",
+        "phone": "9876543225",
+        "email": "south@fixmyride.com",
+        "workingHours": "10:00 AM - 7:00 PM",
+        "services": ["Brake Service", "Battery Change", "Engine Repair"]
+    }
+
+Response:
+    {
+        "_id": "507f1f77bcf86cd799439011",
+        "name": "FixMyRide South",
+        "address": "888 South Avenue",
+        "city": "Mumbai",
+        "phone": "9876543225",
+        "email": "south@fixmyride.com",
+        "workingHours": "10:00 AM - 7:00 PM",
+        "services": ["Brake Service", "Battery Change", "Engine Repair"],
+        "rating": 4.5,
+        "isActive": true,
+        "createdAt": "2026-04-20T...",
+        "__v": 0
+    }
+
+═══════════════════════════════════════════════════════════════════════════════
+SERVICE CENTER SCHEMA (Required & Optional Fields)
+═══════════════════════════════════════════════════════════════════════════════
+
+REQUIRED FIELDS (Must provide):
+────────────────────────────────
+✓ name (string)          - Center name, e.g., "FixMyRide Downtown"
+✓ address (string)       - Street address, e.g., "123 Main Street"
+✓ phone (string)         - Phone number, e.g., "9876543220"
+✓ email (string)         - Email address, e.g., "downtown@fixmyride.com"
+
+OPTIONAL FIELDS (Auto-filled if not provided):
+──────────────────────────────────────────
+○ city (string)              - Default: "Mumbai"
+○ workingHours (string)      - Default: "9:00 AM - 6:00 PM"
+○ services (array of strings) - Default: empty array
+○ rating (number)            - Default: 4.5 (scale: 0-5)
+○ isActive (boolean)         - Default: true
+
+═══════════════════════════════════════════════════════════════════════════════
+EXAMPLE SERVICE CENTER DATA
+═══════════════════════════════════════════════════════════════════════════════
+
+Minimal (Only Required):
+{
+    "name": "FixMyRide Branch",
+    "address": "123 Street",
+    "phone": "9876543220",
+    "email": "branch@fixmyride.com"
+}
+
+Complete (All Fields):
+{
+    "name": "FixMyRide Premium",
+    "address": "321 Luxury Lane, CBD",
+    "city": "Mumbai",
+    "phone": "9876543223",
+    "email": "premium@fixmyride.com",
+    "workingHours": "9:00 AM - 9:00 PM",
+    "services": ["Oil Change", "Tire Replacement", "Battery Change", "General Checkup", "Brake Service", "Engine Repair"],
+    "rating": 4.9,
+    "isActive": true
+}
+
+AVAILABLE SERVICES (Common Options):
+├── Oil Change
+├── Tire Replacement
+├── Battery Change
+├── General Checkup
+├── Brake Service
+├── Engine Repair
+├── AC Service
+├── Suspension Repair
+└── Custom Service (any string)
+
+═══════════════════════════════════════════════════════════════════════════════
+WHERE SERVICE CENTERS APPEAR IN THE APP
+═══════════════════════════════════════════════════════════════════════════════
+
+1. HOME PAGE (index.html)
+   ✓ Shows all active service centers in grid
+   ✓ Displays name, address, rating, phone, services
+
+2. NEW BOOKING FORM (dashboard.html)
+   ✓ When user selects "Service Center" location
+   ✓ Shows all active service centers with cards
+   ✓ User can see full details and select preferred time slot
+
+3. API ENDPOINTS
+   ✓ GET /api/service-centers        - Get all active centers
+   ✓ GET /api/service-centers/:id    - Get single center
+   ✓ POST /api/service-centers       - Create new center
+
+═══════════════════════════════════════════════════════════════════════════════
+DEFAULT SERVICE CENTERS
+═══════════════════════════════════════════════════════════════════════════════
+
+System comes with 4 default service centers:
+
+1. FixMyRide Downtown
+   - Address: 123 Main Street, Tech Park
+   - Hours: 9:00 AM - 6:00 PM
+   - Rating: 4.8
+   - Services: Oil Change, Tire Replacement, Battery Change, General Checkup
+
+2. FixMyRide Express
+   - Address: 456 Business Road, Industrial Area
+   - Hours: 8:00 AM - 8:00 PM
+   - Rating: 4.6
+   - Services: Brake Service, Engine Repair, Oil Change, Battery Change
+
+3. FixMyRide West
+   - Address: 789 West Avenue, Residential Complex
+   - Hours: 10:00 AM - 7:00 PM
+   - Rating: 4.5
+   - Services: General Checkup, Tire Replacement, Brake Service
+
+4. FixMyRide Premium
+   - Address: 321 Luxury Lane, CBD
+   - Hours: 9:00 AM - 9:00 PM
+   - Rating: 4.9
+   - Services: All services (6 types)
+
+These are used as FALLBACK if database is not available.
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK START: ADD 3 NEW CENTERS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Start server in Terminal 1:
+   node server.js
+
+2. In Terminal 2, run:
+   node add-service-center.js
+
+3. If script doesn't auto-run, edit add-service-center.js:
+   - Find the last lines
+   - Uncomment one of these:
+     addAllCenters();
+     addSingleCenter();
+
+4. Save and run again:
+   node add-service-center.js
+
+5. Check your dashboard - new centers will appear!
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEM: "Cannot connect to server"
+SOLUTION:
+1. Make sure server is running: node server.js
+2. Check it's on port 4000
+3. Look for "Server running on port 4000" message
+
+PROBLEM: "Required fields missing"
+SOLUTION:
+Make sure you provide:
+✓ name
+✓ address
+✓ phone
+✓ email
+
+PROBLEM: New centers don't appear in dashboard
+SOLUTION:
+1. Check browser console (F12) for errors
+2. MongoDB might not be saving - check if dbConnected is true
+3. Refresh the page to see new centers
+4. Check Network tab to verify API call succeeds
+
+PROBLEM: "MongoDB connection failed"
+SOLUTION:
+1. Start MongoDB: START_MONGODB.bat
+2. Or just use default fallback centers
+
+═══════════════════════════════════════════════════════════════════════════════

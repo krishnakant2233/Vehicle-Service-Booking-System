@@ -1,0 +1,321 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                                                                             ║
+║             🚀 AUTOMATED RUN SYSTEM - FILES & INSTRUCTIONS 🚀              ║
+║                                                                             ║
+║                    VSBS Ready-to-Run Package                               ║
+║                                                                             ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+
+📦 AUTO-RUN FILES CREATED
+═════════════════════════════════════════════════════════════════════════════
+
+Location: C:\Users\intel\Desktop
+
+✅ RUN.bat
+   Windows Batch Script
+   • Double-click to run
+   • Automatic setup & run
+   • Works on all Windows
+
+✅ RUN.ps1
+   PowerShell Script
+   • Run with PowerShell
+   • More detailed output
+   • Advanced users
+
+✅ AUTO_RUN_GUIDE.txt
+   Complete auto-run guide
+   • All options explained
+   • Prerequisites listed
+   • Troubleshooting included
+
+✅ QUICK_START.txt
+   Visual step-by-step guide
+   • Screenshot-style instructions
+   • What to do after run
+   • Tips & troubleshooting
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎯 FASTEST WAY TO START (2 CLICKS!)
+═════════════════════════════════════════════════════════════════════════════
+
+1. Open: C:\Users\intel\Desktop
+2. Double-click: RUN.bat
+3. Wait 2-3 minutes
+4. Browser opens automatically
+5. System is running! ✓
+
+Done! 🎉
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+📋 WHAT RUN.bat DOES AUTOMATICALLY
+═════════════════════════════════════════════════════════════════════════════
+
+Step 1: Checks if Node.js is installed
+Step 2: Installs all dependencies (npm install)
+Step 3: Creates test accounts (npm run seed)
+Step 4: Starts the server (npm run dev)
+Step 5: Shows you the URL to open
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🔑 AUTO-CREATED TEST ACCOUNTS
+═════════════════════════════════════════════════════════════════════════════
+
+Admin User:
+  Email: admin@vsbs.com
+  Password: admin123
+  Access: Admin Dashboard
+
+Staff User:
+  Email: staff1@vsbs.com
+  Password: staff123
+  Access: Staff Dashboard
+
+Regular User:
+  Email: user1@vsbs.com
+  Password: user123
+  Access: User Dashboard
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+✨ FEATURES AUTO-INSTALLED
+═════════════════════════════════════════════════════════════════════════════
+
+Dependencies (Auto-Installed):
+  ✓ Express.js
+  ✓ MongoDB/Mongoose
+  ✓ JWT authentication
+  ✓ bcryptjs
+  ✓ CORS
+  ✓ dotenv
+  ✓ nodemon
+  ✓ validator
+
+Databases (Auto-Configured):
+  ✓ User Model
+  ✓ Vehicle Model
+  ✓ Booking Model
+  ✓ Payment Model
+  ✓ Service Model
+
+Test Data (Auto-Created):
+  ✓ 5 test users
+  ✓ Test vehicles
+  ✓ Sample bookings
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🌐 URLS AVAILABLE (After Running)
+═════════════════════════════════════════════════════════════════════════════
+
+Main URL:
+  http://localhost:5000
+
+Pages Available:
+  • http://localhost:5000 (Home)
+  • http://localhost:5000/login.html (Login)
+  • http://localhost:5000/register.html (Register)
+  • http://localhost:5000/dashboard.html (User Dashboard)
+  • http://localhost:5000/admin-dashboard.html (Admin Dashboard)
+  • http://localhost:5000/staff-dashboard.html (Staff Dashboard)
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+⏱️ TIMELINE
+═════════════════════════════════════════════════════════════════════════════
+
+Double-click RUN.bat:
+  ├─ 0 sec: Script starts
+  ├─ 5 sec: Node.js check
+  ├─ 10 sec: npm install starts
+  ├─ 2-3 min: Dependencies installing (Progress shown)
+  ├─ 30 sec: Database seeding
+  ├─ 10 sec: Server starting
+  └─ Total: ~3-4 minutes until browser opens
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+✅ PREREQUISITES CHECKED AUTOMATICALLY
+═════════════════════════════════════════════════════════════════════════════
+
+RUN.bat automatically checks:
+  ✓ Node.js installed (if not, script exits with instructions)
+  ✓ npm available (required for dependencies)
+
+You need (if not already installed):
+  • Node.js (https://nodejs.org/)
+  • MongoDB (local or Atlas)
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎮 WHAT HAPPENS WHEN YOU RUN
+═════════════════════════════════════════════════════════════════════════════
+
+Terminal Window:
+  └─ Black console appears
+     ├─ Shows installation progress
+     ├─ Displays download status
+     ├─ Shows when dependencies are installed
+     ├─ Shows "Server running on http://localhost:5000"
+     └─ DO NOT CLOSE (keep it running!)
+
+Browser:
+  └─ Automatically opens
+     ├─ Opens http://localhost:5000
+     ├─ Shows VSBS home page
+     ├─ Displays services
+     └─ Ready to use!
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🛑 TO STOP
+═════════════════════════════════════════════════════════════════════════════
+
+In Terminal Window:
+  Press: Ctrl + C
+
+Confirmation:
+  "Server stopped"
+
+Restart:
+  Double-click RUN.bat again
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🐛 IF ERRORS OCCUR
+═════════════════════════════════════════════════════════════════════════════
+
+Error: "Node.js not found"
+→ Script will tell you to install Node.js
+→ Download: https://nodejs.org/
+→ Install it
+→ Run RUN.bat again
+
+Error: "Port 5000 already in use"
+→ Edit .env file
+→ Change: PORT=5000 to PORT=3000
+→ Run RUN.bat again
+→ Access: http://localhost:3000
+
+Error: "MongoDB not running"
+→ This is okay for first test
+→ Start MongoDB: mongod command
+→ Or use MongoDB Atlas (free cloud)
+→ Run RUN.bat again
+
+Any other error:
+→ Read the terminal output
+→ Check AUTO_RUN_GUIDE.txt
+→ Check README.md
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+💡 TIPS FOR SMOOTH RUN
+═════════════════════════════════════════════════════════════════════════════
+
+✓ Don't close the terminal window
+✓ Close any other apps using port 5000
+✓ Ensure good internet (for npm download)
+✓ If "npm install" fails, run it again
+✓ If browser doesn't open, go to http://localhost:5000 manually
+✓ Refresh browser (F5) if page doesn't load
+✓ Keep terminal window open while using app
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+📚 AFTER SUCCESSFUL RUN
+═════════════════════════════════════════════════════════════════════════════
+
+1. Browser shows home page
+2. You can:
+   • Register new account
+   • Login with test account
+   • Add vehicles
+   • Book services
+   • Check admin panel
+   • etc.
+
+3. Terminal shows:
+   "Server running on http://localhost:5000"
+   This means it's working!
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+✨ ALL REQUIREMENTS AUTO-INSTALLED
+═════════════════════════════════════════════════════════════════════════════
+
+Backend:
+  ✓ Express.js server
+  ✓ MongoDB database
+  ✓ All 25+ API endpoints
+  ✓ JWT authentication
+  ✓ Role-based access
+
+Frontend:
+  ✓ 6 HTML pages
+  ✓ Responsive CSS
+  ✓ Form validation
+  ✓ API integration
+  ✓ Professional UI
+
+Security:
+  ✓ Password hashing
+  ✓ JWT tokens
+  ✓ Input validation
+  ✓ CORS enabled
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎉 READY TO GO!
+═════════════════════════════════════════════════════════════════════════════
+
+Everything is set up for automatic installation and run.
+
+JUST RUN: C:\Users\intel\Desktop\RUN.bat
+
+The system will:
+  1. Check Node.js
+  2. Install all dependencies
+  3. Create test accounts
+  4. Start the server
+  5. Open your browser
+
+DONE! 🚀
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+Need help? Read:
+  • QUICK_START.txt (visual guide)
+  • AUTO_RUN_GUIDE.txt (detailed options)
+  • README.md (full documentation)
+
+═════════════════════════════════════════════════════════════════════════════
+
+Vehicle Service Booking System - Ready for Automatic Run!
+
+Status: ✅ COMPLETE
+Setup: ✅ AUTOMATED
+Ready: ✅ YES
+
+Let's go! 🏍️
+
+═════════════════════════════════════════════════════════════════════════════

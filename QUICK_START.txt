@@ -1,0 +1,182 @@
+═══════════════════════════════════════════════════════════════════════════════
+                                                                               
+                    🎬 START THE SYSTEM IN 10 SECONDS! 🎬                     
+                                                                               
+═══════════════════════════════════════════════════════════════════════════════
+
+
+STEP-BY-STEP VISUAL GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  STEP 1: Open File Explorer                                                │
+│  ────────────────────────────                                              │
+│                                                                             │
+│  [Click Windows Key] → Type "file explorer" → Click                        │
+│                                                                             │
+│  Navigate to: C:\Users\intel\Desktop                                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  STEP 2: Find RUN.bat                                                      │
+│  ──────────────────────                                                    │
+│                                                                             │
+│  Look for file: RUN.bat                                                    │
+│                                                                             │
+│  (It's in C:\Users\intel\Desktop)                                          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  STEP 3: Double-Click RUN.bat                                              │
+│  ─────────────────────────────                                             │
+│                                                                             │
+│  [Double-Click RUN.bat] ← This triggers automatic setup!                   │
+│                                                                             │
+│  A black terminal window will open...                                      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  STEP 4: Wait for Installation (2-3 minutes)                               │
+│  ─────────────────────────────────────────────                             │
+│                                                                             │
+│  You'll see:                                                               │
+│  ├─ [1/4] Checking Node.js installation... ✓                              │
+│  ├─ [2/4] Installing dependencies...                                      │
+│  │         (Progress bar, lots of text)                                   │
+│  ├─ [3/4] Creating test database accounts... ✓                            │
+│  └─ [4/4] Starting development server... ✓                                │
+│                                                                             │
+│  DO NOT CLOSE THE WINDOW!                                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  STEP 5: Browser Opens!                                                    │
+│  ────────────────────────                                                  │
+│                                                                             │
+│  When you see:                                                             │
+│  "Server running on http://localhost:5000"                                │
+│                                                                             │
+│  Your browser will automatically open showing:                             │
+│  ✓ Home page with VSBS logo                                               │
+│  ✓ "Get Started" button                                                   │
+│  ✓ Services showcase                                                      │
+│                                                                             │
+│  The system is now RUNNING! 🚀                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎮 WHAT TO DO IN THE BROWSER
+═══════════════════════════════════════════════════════════════════════════════
+
+Option A: Register New Account
+  1. Click "Get Started"
+  2. Click "Register here"
+  3. Fill form with:
+     - Name: Your name
+     - Email: any email
+     - Phone: 10 digits
+     - Password: 6+ characters
+  4. Click "Register"
+  5. You're logged in! → Dashboard opens
+
+Option B: Use Test Accounts (After running npm run seed)
+  1. Click "Login"
+  2. Use:
+     Email: user1@vsbs.com
+     Password: user123
+  3. Login → Dashboard opens
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 IN YOUR DASHBOARD
+═══════════════════════════════════════════════════════════════════════════════
+
+Try these features:
+  ✓ Add Vehicle → Create a new vehicle (Scooty/Bike)
+  ✓ New Booking → Book a service appointment
+  ✓ View Bookings → Track your bookings
+  ✓ Profile → Update your information
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🛑 TO STOP THE SERVER
+═══════════════════════════════════════════════════════════════════════════════
+
+In the terminal window:
+  Press: Ctrl + C
+
+Browser access will stop.
+To restart: Double-click RUN.bat again
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️ IF SOMETHING GOES WRONG
+═══════════════════════════════════════════════════════════════════════════════
+
+Issue: "Node.js not found"
+Solution: Install Node.js from https://nodejs.org/
+
+Issue: "Port 5000 already in use"
+Solution: 
+  - Close the terminal
+  - Edit .env file
+  - Change PORT=5000 to PORT=3000
+  - Run RUN.bat again
+
+Issue: "MongoDB connection error"
+Solution:
+  - Start MongoDB: mongod
+  - Or use MongoDB Atlas (free)
+  - Run RUN.bat again
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 TIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Keep the terminal window open while using the app
+✓ Refresh browser if something doesn't work (F5)
+✓ Use test accounts for faster testing
+✓ Password must be at least 6 characters
+✓ Phone must be 10 digits
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ YOU'RE ALL SET!
+═══════════════════════════════════════════════════════════════════════════════
+
+Everything is ready. Just:
+
+1. Open: C:\Users\intel\Desktop
+2. Double-click: RUN.bat
+3. Wait 2-3 minutes
+4. Browser opens → System runs! 🚀
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Questions? Read:
+  • AUTO_RUN_GUIDE.txt
+  • README.md
+  • MASTER_README.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Ready? Go! 🏍️

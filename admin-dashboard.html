@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FixMyRide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-motorcycle"></i> FixMyRide Admin</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('dashboard'); return false;">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('users'); return false;">Users</a></li>
+                <li><a href="#" onclick="showSection('bookings'); return false;">Bookings</a></li>
+                <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </div>
+                <div class="menu-item" onclick="showSection('users')">
+                    <i class="fas fa-users"></i> Manage Users
+                </div>
+                <div class="menu-item" onclick="showSection('bookings')">
+                    <i class="fas fa-calendar"></i> All Bookings
+                </div>
+                <div class="menu-item" onclick="showSection('staff')">
+                    <i class="fas fa-user-tie"></i> Manage Staff
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="dashboard-section">
+                <h2>Admin Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3 id="totalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="completedBookings">0</h3>
+                        <p>Completed</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill"></i>
+                        <h3 id="totalRevenue">₹0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Management -->
+            <section id="users" class="dashboard-section" style="display:none;">
+                <h2>Manage Users</h2>
+                <button onclick="showCreateUserModal()" class="btn btn-primary" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i> Create New User
+                </button>
+                <div id="usersList" class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- All Bookings -->
+            <section id="bookings" class="dashboard-section" style="display:none;">
+                <h2>All Bookings</h2>
+                <div id="allBookingsList" class="bookings-list"></div>
+            </section>
+
+            <!-- Staff Management -->
+            <section id="staff" class="dashboard-section" style="display:none;">
+                <h2>Manage Staff</h2>
+                <button onclick="showCreateStaffModal()" class="btn btn-primary" style="margin-bottom: 20px;">
+                    <i class="fas fa-plus"></i> Create New Staff
+                </button>
+                <div id="staffList" class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
