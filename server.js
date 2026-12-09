@@ -697,8 +697,9 @@ const startServer = async () => {
     // Connect to database
     await connectDB();
     
-    const PORT = 4000;
-    app.listen(PORT, () => {
+    
+const PORT = process.env.PORT || 4000;
+    app.listen(PORT, '0.0.0.0', () => {
       console.log('\n╔════════════════════════════════════════════╗');
       console.log('║  ✓ FixMyRide Server Started Successfully  ║');
       console.log('╚════════════════════════════════════════════╝\n');
